@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="menu" class="menu">
+    <div class="menu-card">
+      <div class="logo">♞</div>
+      <h1>Chess</h1>
+
+      <div class="screen" data-screen="home">
+        <button class="btn primary" data-go="local">Local</button>
+        <button class="btn ghost" data-go="online">Online</button>
+      </div>
+
+      <div class="screen hidden" data-screen="local">
+        <button class="btn primary" data-go="pvp">Player vs Player</button>
+        <button class="btn primary" data-go="cpu">Player vs CPU</button>
+        <button class="back" data-go="home">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="cpu">
+        <p class="sub">Set the challenge, then choose your side.</p>
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="0">Random — no plan</option>
+          <option value="1">Easy — thinks 1 move ahead</option>
+          <option value="2" selected>Medium — thinks 2 moves ahead</option>
+          <option value="3">Hard — thinks 3 moves ahead</option>
+        </select>
+        <label>Play as</label>
+        <div class="choices" id="colorChoices">
+          <button class="choice selected" data-color="white">White</button>
+          <button class="choice" data-color="black">Black</button>
+          <button class="choice" data-color="random">Random</button>
+        </div>
+        <label for="time-cpu">Clock</label>
+        <select id="time-cpu"></select>
+        <button class="btn primary" data-go="play-cpu">Start game</button>
+        <button class="back" data-go="local">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="pvp">
+        <p class="sub">Player vs Player, on the clock.</p>
+        <label for="time-pvp">Clock</label>
+        <select id="time-pvp"></select>
+        <button class="btn primary" data-go="play-pvp">Start game</button>
+        <button class="back" data-go="local">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="online">
+        <p class="sub">Play a friend over the internet.</p>
+        <button class="btn primary" data-go="create-form">Create session</button>
+        <button class="btn primary" data-go="join-form">Join session</button>
+        <button class="back" data-go="home">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="create-form">
+        <p class="sub">Set up the game, then share the code.</p>
+        <label>Play as</label>
+        <div class="choices" id="onlineColor">
+          <button class="choice selected" data-ocolor="white">White</button>
+          <button class="choice" data-ocolor="black">Black</button>
+          <button class="choice" data-ocolor="random">Random</button>
+        </div>
+        <label for="time-online">Clock</label>
+        <select id="time-online"></select>
+        <button class="btn primary" data-go="create">Create session</button>
+        <button class="back" data-go="online">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="create">
+        <p class="sub">Share this code with your opponent.</p>
+        <div class="code-box" id="roomCode">------</div>
+        <div class="share-row">
+          <button class="btn ghost" id="copyCode">Copy code</button>
+          <button class="btn primary" id="shareCode">Share on WhatsApp</button>
+        </div>
+        <p class="wait" id="createWait">Waiting for opponent to join…</p>
+        <button class="back" data-go="online">← Back</button>
+      </div>
+
+      <div class="screen hidden" data-screen="join-form">
+        <p class="sub">Enter the code your opponent shared.</p>
+        <input id="joinCode" class="code-input" inputmode="numeric" maxlength="6" placeholder="000000">
+        <p class="err" id="joinErr"></p>
+        <button class="btn primary" data-go="do-join">Join</button>
+        <button class="back" data-go="online">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game" class="app hidden">
+    <div class="col">
+      <div class="topbar">
+        <button class="back" id="gameBack">← Back</button>
+        <button class="back" id="restart">Restart</button>
+        <button class="back" id="gameMenu">Main menu</button>
+      </div>
+      <div id="board"></div>
+      <div class="clocks">
+        <div class="clock" id="clockBottom"><span id="nameBottom">White</span><span class="time"
+            id="timeBottom">—</span></div>
+        <div class="clock" id="clockTop"><span id="nameTop">Black</span><span class="time" id="timeTop">—</span></div>
+      </div>
+      <div class="panel">
+        <div class="head">
+          <h2>Chess</h2><span id="badge" class="badge">Local</span>
+        </div>
+        <div id="status" class="status"></div>
+        <div id="thinking" class="thinking"></div>
+        <div class="caps-row">
+          <div class="cap" id="capW"><span class="cap-lbl">White captured</span></div>
+          <div class="cap" id="capB"><span class="cap-lbl">Black captured</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="over" class="overlay hidden">
+      <div class="over-card">
+        <div class="over-icon" id="overIcon">♚</div>
+        <div class="over-title" id="overTitle">White won</div>
+        <div class="over-detail" id="overDetail">Checkmate</div>
+        <button class="btn primary" id="again">Play again</button>
+        <button class="btn ghost" id="overBack">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notice" class="notice hidden">
+    <div class="over-card">
+      <div class="over-icon draw">!</div>
+      <div class="over-title" id="noticeTitle">Opponent left</div>
+      <div class="over-detail" id="noticeDetail">They disconnected.</div>
+      <button class="btn primary" id="noticeOk">OK</button>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+
+</html>

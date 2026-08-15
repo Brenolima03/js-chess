@@ -1,0 +1,618 @@
+:root {
+  --light: #f0d9a8;
+  --dark: #b07a4e;
+  --sel: #c3d16a;
+  --move: rgba(60, 90, 40, .34);
+  --check: #e26a5a;
+  --frame: #6b4630;
+  --frame2: #7d5238;
+  --panel: #fbf4e8;
+  --ink: #3a2f26;
+  --muted: #8a7c6d;
+  --line: #e3d7c0;
+  --accent: #e8894a;
+  --font: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 1rem;
+  font-family: var(--font);
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 0%, #f5ecd9, #e9dcc2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  width: 100%;
+  margin-bottom: .7rem;
+  padding: .7rem;
+  border: none;
+  border-radius: 12px;
+  font: 500 1.05rem var(--font);
+  cursor: pointer;
+}
+
+.btn:last-child {
+  margin-bottom: 0;
+}
+
+.btn.primary {
+  background: var(--frame);
+  color: var(--panel);
+}
+
+.btn.primary:hover {
+  background: var(--frame2);
+}
+
+.btn.ghost {
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+.btn.ghost:hover {
+  background: #f5ecd9;
+}
+
+.back {
+  padding: .4rem .9rem;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--muted);
+  font: 500 .9rem var(--font);
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--ink);
+  background: #f5ecd9;
+}
+
+/* ---------- Menu ---------- */
+
+.menu {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.menu-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem 1.75rem;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(80, 50, 20, .18);
+}
+
+.logo {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.menu-card h1 {
+  margin: .2rem 0 1.2rem;
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.sub {
+  margin: 0 0 1.4rem;
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+.screen .back {
+  display: block;
+  width: auto;
+  margin: .9rem auto 0;
+}
+
+.code-box {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--frame);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-indent: .3em;
+}
+
+.share-row {
+  display: flex;
+  gap: .5rem;
+  margin-bottom: 1rem;
+}
+
+.share-row .btn {
+  margin-bottom: 0;
+}
+
+.code-input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: .8rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  font: 600 2rem var(--font);
+  text-align: center;
+  letter-spacing: .3em;
+  text-indent: .3em;
+}
+
+.code-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.wait {
+  margin-bottom: 1rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
+.err {
+  min-height: 1.2em;
+  margin-bottom: .6rem;
+  font-size: .9rem;
+  color: #c0392b;
+}
+
+label {
+  display: block;
+  margin: 0 0 .4rem;
+  font-size: .75rem;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+select {
+  width: 100%;
+  margin-bottom: 1.3rem;
+  padding: .6rem;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: .95rem var(--font);
+  cursor: pointer;
+}
+
+/* Color choices — grid keeps 3 equal columns */
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .5rem;
+  margin-bottom: 1.3rem;
+}
+
+.choice {
+  padding: .7rem .2rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 500 .95rem var(--font);
+  text-align: center;
+  cursor: pointer;
+}
+
+.choice.selected {
+  border-color: var(--accent);
+  background: #fdeee1;
+  color: #a5541f;
+}
+
+/* ---------- Game layout ---------- */
+
+.app {
+  /* --fill = the board's width. Locked during play; adapts to screen size.
+     Change the subtracted rem to move the board nearer the edge;
+     change 460px to allow a bigger board on desktop. */
+  --fill: min(calc(100vw - 2rem), 460px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* Fixed width = board width, so nothing (e.g. captured pieces) can resize it. */
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  width: var(--fill);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.clocks,
+.caps-row {
+  display: flex;
+  gap: .6rem;
+}
+
+.clocks .clock,
+.caps-row .cap {
+  flex: 1;
+  min-width: 0;
+}
+
+#board {
+  --cell: min(calc(var(--fill) / 9.44), 52px);
+  --edge: calc(var(--cell) * .42);
+  align-self: center;
+  display: grid;
+  grid-template-columns: var(--edge) repeat(8, var(--cell)) var(--edge);
+  grid-template-rows: var(--edge) repeat(8, var(--cell)) var(--edge);
+  border-radius: 10px;
+  background: var(--frame);
+  box-shadow: 0 14px 32px rgba(60, 40, 20, .28);
+  touch-action: none;
+}
+
+.cell {
+  position: relative;
+  width: var(--cell);
+  height: var(--cell);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cell.light {
+  background: var(--light);
+}
+
+.cell.dark {
+  background: var(--dark);
+}
+
+.cell.selected::after,
+.cell.check::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cell.selected::after {
+  background: var(--sel);
+  opacity: .55;
+}
+
+.cell.check::after {
+  background: var(--check);
+  opacity: .6;
+}
+
+.cell.hover {
+  outline: calc(var(--cell) * .06) solid rgba(255, 255, 255, .75);
+  outline-offset: calc(var(--cell) * -.06);
+}
+
+.cell.just-moved::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sel);
+  opacity: .35;
+  pointer-events: none;
+  animation: fadeout .5s ease-out forwards;
+}
+
+.dot {
+  position: absolute;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--move);
+  pointer-events: none;
+}
+
+.dot.cap {
+  width: 88%;
+  height: 88%;
+  background: none;
+  border: calc(var(--cell) * .09) solid var(--move);
+}
+
+.piece {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--cell) * .74);
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+}
+
+.piece.moved-in {
+  animation: land .18s ease-out;
+}
+
+.piece.dragging {
+  opacity: .3;
+}
+
+.piece.white {
+  color: #fff;
+  text-shadow: 0 0 1px #000, 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+.piece.black {
+  color: #1a1a1a;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .25);
+}
+
+@keyframes land {
+  from {
+    transform: scale(1.18);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeout {
+  from {
+    opacity: .35;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+#dragFollower {
+  position: fixed;
+  z-index: 1000;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  display: none;
+}
+
+.lbl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--cell) * .28);
+  font-weight: 500;
+  color: var(--light);
+}
+
+/* ---------- Clocks ---------- */
+
+.clock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem .9rem;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-weight: 500;
+}
+
+.clock.active {
+  border-color: var(--accent);
+  background: #fdeee1;
+}
+
+.clock.low .time {
+  color: #c0392b;
+}
+
+.clock span:first-child {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.clock.active span:first-child {
+  color: #a5541f;
+}
+
+.time {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Panel ---------- */
+
+.panel {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 10px 24px rgba(60, 40, 20, .1);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: .9rem;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.badge {
+  padding: .25rem .6rem;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.status {
+  min-height: 1.6em;
+  padding: .6rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.turn-dot {
+  display: inline-block;
+  width: .7em;
+  height: .7em;
+  margin-right: .5em;
+  border: 1px solid #999;
+  border-radius: 50%;
+}
+
+.thinking {
+  height: 1.2em;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 1.7em;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.cap-lbl {
+  width: 100%;
+  margin-bottom: .2rem;
+  font-size: .7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+
+/* ---------- Modals (game-over overlay + notice) ---------- */
+
+.overlay,
+.notice {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(40, 26, 14, .55);
+  border-radius: 16px;
+}
+
+.notice {
+  position: fixed;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.over-card {
+  width: 88%;
+  max-width: 300px;
+  padding: 2rem 2.25rem;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  animation: pop .28s cubic-bezier(.18, .9, .35, 1.3);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.over-icon {
+  margin-bottom: .4rem;
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+.over-icon.white {
+  color: #fff;
+  text-shadow: 0 0 2px #000, 0 2px 4px rgba(0, 0, 0, .4);
+}
+
+.over-icon.black {
+  color: #1a1a1a;
+}
+
+.over-icon.draw {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.over-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.over-detail {
+  margin-bottom: 1.4rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  body {
+    align-items: flex-start;
+    padding: .6rem;
+  }
+
+  .app {
+    --fill: 100vw;
+    max-width: none;
+  }
+}
